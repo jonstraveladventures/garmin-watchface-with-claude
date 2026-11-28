@@ -1,0 +1,11 @@
+# Build output
+bin/
+*.prg
+*.iq
+*.prg.debug.xml
+# Your signing key never goes into git
+*.der
+*.pem
+.DS_Store
+# Local working notes
+handoffs/

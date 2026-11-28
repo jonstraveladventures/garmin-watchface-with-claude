@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Replace the id below with your own: run `uuidgen` and paste the result in lower case. -->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="2fdddc7c-0d2c-4799-95f2-d0ad439888f4" type="watchface" name="@Strings.AppName" entry="SimpleApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.3.0">
+        <iq:products>
+            <!-- One line per watch. Find your watch's id in the SDK Manager's device list. -->
+            <iq:product id="fr265"/>
+        </iq:products>
+        <iq:permissions/>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>
