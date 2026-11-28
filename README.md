@@ -2,7 +2,7 @@
 
 This repository shows you how to make a custom Garmin watch face with [Claude Code](https://claude.com/claude-code) doing the programming. Describe the face you want, and Claude writes and builds it in Garmin's Monkey C language. You can then check it in Garmin's simulator before putting it on your watch.
 
-The `example` folder contains a complete small face showing the time, date, heart rate, steps and battery. It builds as it is. You can start from the example or ask Claude to start from scratch.
+The `example` folder contains a complete face: today's training session, the time and date, heart rate, the temperature from your phone's weather, steps, floors climbed, calories and battery, a ring round the edge that fills as you near your step goal, and a mountain picture along the bottom. It builds as it is. You can start from the example or ask Claude to start from scratch.
 
 ![The example face in Garmin's simulator](images/simulator.png)
 
@@ -75,8 +75,15 @@ Claude reads the example, writes the code, runs the compiler and fixes its own e
 - **Check every build in the simulator.** A face can compile and still have overlapping text, run off the edge of a round screen or show nothing when a sensor has no reading yet.
 - **Ask for always-on mode.** Watches with AMOLED screens turn most of the face off in always-on mode to avoid burn-in. Ask Claude to draw a dimmed, minimal version and shift it by a few pixels every so often.
 - **Watch the memory figure.** The simulator's status bar shows how much memory the face uses against its limit (about 124 kB on a Forerunner 265). Images are the usual cause of running out.
+- **Add a picture.** Put a PNG in `resources/drawables`, list it in `drawables.xml` and draw it with `drawBitmap`. A picture made of a few flat colours can carry a palette listing them, which stores it in about a quarter of the memory; the example's mountains use five colours and the whole face uses about 7 kB. Leave pictures out of always-on mode on AMOLED watches.
 - **Data the watch keeps.** Faces can read steps, heart rate and its recent history, battery, sunrise and sunset, weather from the phone, and, on newer watches, values such as VO2max and recovery time. Ask Claude what your watch's API level allows.
 - **Keep information that changes in one file.** If the face shows something you edit by hand, such as a training plan, countdown or list of events, ask Claude to keep it in a single small source file. An update then takes one edit and one rebuild.
+
+## Your training plan on the face
+
+The top line of the example shows today's session, taken from `source/Plan.mc`. That file holds a session for each day of the week and a list of dated overrides, which win over the week, for a race, a holiday or an easy week. Rest days show dimmed.
+
+To put your own plan there, give Claude your plan in any form (a document, a spreadsheet, a few lines typed out) and ask it to fill in `Plan.mc`, keeping each entry short enough to fit the top of the screen. When the plan changes, ask Claude to update the file, rebuild, and upload the new version or copy it over USB. The face reads only this file, so it shows the plan as of the last build; add a last override such as "Plan out of date" after the plan's end date as a reminder to update it.
 
 ## Files in the example
 
@@ -85,8 +92,11 @@ Claude reads the example, writes the code, runs the compiler and fixes its own e
 | `manifest.xml` | The app's id, type (watch face), supported watches and permissions |
 | `monkey.jungle` | Build settings; here only the path to the manifest |
 | `source/SimpleApp.mc` | The entry point, which returns the face's view |
-| `source/SimpleView.mc` | Draws the face on each update |
-| `resources/` | The app name and launcher icon |
+| `source/Plan.mc` | The training plan: a session for each weekday, plus dated overrides for races, holidays or easy weeks |
+| `source/SimpleView.mc` | Draws the face on each update, including the step-goal ring and the dimmed always-on version |
+| `resources/drawables/` | The launcher icon and the mountain picture (`scene.png`), listed with its palette in `drawables.xml` |
+| `resources/strings/` | The app name |
+| `make_scene.py` | The Python script (using Pillow) that drew the mountain picture, to change or redraw it |
 
 ## Licence
 

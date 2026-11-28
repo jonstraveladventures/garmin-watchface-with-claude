@@ -1,3 +1,14 @@
 <drawables>
     <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+    <!-- The palette lists the picture's only colours, so the compiler stores it at
+         4 bits a pixel instead of 16: about a quarter of the memory. -->
+    <bitmap id="Scene" filename="scene.png" dithering="none">
+        <palette disableTransparency="true">
+            <color>000000</color>
+            <color>FFAA00</color>
+            <color>550055</color>
+            <color>AA0055</color>
+            <color>550000</color>
+        </palette>
+    </bitmap>
 </drawables>
